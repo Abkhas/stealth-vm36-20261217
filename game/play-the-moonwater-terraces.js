@@ -16,6 +16,7 @@ import { drawHeader } from "./hud/header-band.js";
 import { drawFooterTools } from "./hud/footer-tools.js";
 import { TITLE, TAGLINE, CONTROLS } from "./hud/title-screen.js";
 import { recoveryLine } from "./hud/recovery-banner.js";
+import { forecastText } from "./hud/forecast-panel.js";
 import { LEGEND } from "./hud/legend-panel.js";
 import { makePlayer, playerLabel } from "./actors/player-harvester.js";
 import { makeWarden } from "./actors/warden-patrol.js";
@@ -269,9 +270,14 @@ function drawPlay(){
   if(!S.sheaf.taken)drawSheaf(ctx,S.sheaf.x,S.sheaf.y);
   drawExit(ctx,922,252,84,158,S.sealT>0);
   for(const w of S.wardens){
+    // patrol forecast ghost: where this warden will be in 3 s
+    const g=ghostPoint(w.route,w.speed,S.t,3);
+    ctx.strokeStyle="#ffffff";ctx.lineWidth=3;
+    ctx.beginPath();ctx.arc(g.x,g.y,13,0,7);ctx.stroke();
     drawWarden(ctx,w.x,w.y,w.angle);
     suspicionBar(w.x,w.y,w.suspicion);
   }
+  pill(ctx,512,104,forecastText(S.t),"#e63946","#ffffff",20);
   drawHarvester(ctx,S.player.x,S.player.y,S.player.hidden);
   drawHeadline(ctx,W,SHEAF_VALUE);
   pill(ctx,S.player.x,S.player.y-52,playerLabel(S.player),
